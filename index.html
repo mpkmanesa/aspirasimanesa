@@ -1,0 +1,2617 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#12345a">
+<title>MPK SMA Negeri 1 Mandirancan</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--navy:#12345a;
+--blue:#2878d0;
+--pale:#edf5ff;
+--bg:#f5f8fc;
+--white:#fff;
+--text:#203047;
+--muted:#78879a;
+--line:#e5ebf2;
+--shadow:0 10px 35px rgba(24,55,90,.09)
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;color:var(--text);background:#fff;line-height:1.6}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.container{width:min(1160px,90%);margin:auto}
+.section{padding:76px 0}
+.eyebrow{color:var(--blue);text-transform:uppercase;font-size:11px;font-weight:800;letter-spacing:2px;margin-bottom:12px}
+
+.section-heading{margin-bottom:30px}
+.section-heading h2,.about-copy h2{
+font-family:'Plus Jakarta Sans',sans-serif;
+color:var(--navy);
+font-size:clamp(25px,4vw,35px);
+line-height:1.3;
+margin-bottom:12px
+}
+.section-heading p,.about-copy p{
+max-width:680px;
+color:var(--muted);
+font-size:14px;
+line-height:1.9
+}
+
+.btn{
+display:inline-flex;
+justify-content:center;
+align-items:center;
+gap:8px;
+padding:13px 21px;
+border:0;
+border-radius:8px;
+background:var(--blue);
+color:#fff;
+font-weight:700;
+font-size:13px;
+transition:.2s
+}
+.btn:hover{background:var(--navy);transform:translateY(-2px)}
+.btn-outline{background:transparent;border:1px solid #ffffffa0;color:#fff}
+.btn-outline:hover{background:#fff;color:var(--navy)}
+
+header{
+position:sticky;
+top:0;
+z-index:100;
+background:#ffffffed;
+backdrop-filter:blur(15px);
+border-bottom:1px solid var(--line)
+}
+
+.navbar{
+min-height:72px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:16px
+}
+
+.nav-left{
+display:flex;
+align-items:center;
+gap:12px
+}
+
+.menu-toggle{
+width:43px;
+height:43px;
+display:grid;
+place-items:center;
+border:0;
+border-radius:9px;
+background:transparent;
+color:var(--navy);
+font-size:25px;
+transition:.2s
+}
+
+.menu-toggle:hover{
+background:var(--pale);
+color:var(--blue)
+}
+
+.nav-menu{
+display:none;
+position:absolute;
+top:calc(100% + 8px);
+left:5%;
+width:220px;
+padding:9px;
+background:#fff;
+border:1px solid var(--line);
+border-radius:11px;
+box-shadow:var(--shadow);
+flex-direction:column;
+align-items:stretch;
+gap:4px
+}
+
+.nav-menu.show{display:flex}
+
+.nav-menu button{
+width:100%;
+text-align:left;
+border:0;
+background:transparent;
+padding:12px 14px;
+color:#56677c;
+font-size:12px;
+font-weight:700;
+border-radius:7px
+}
+
+.nav-menu button:hover,
+.nav-menu button.active{
+background:var(--pale);
+color:var(--blue)
+}
+
+.info-wrapper{position:relative}
+
+.info-btn{
+padding:11px 22px;
+border:0;
+border-radius:8px;
+background:var(--navy);
+color:#fff;
+font-size:12px;
+font-weight:700;
+white-space:nowrap;
+transition:.2s
+}
+
+.info-btn:hover{background:var(--blue)}
+
+.info-menu{
+display:none;
+position:absolute;
+top:calc(100% + 10px);
+right:0;
+width:195px;
+padding:8px;
+background:#fff;
+border:1px solid var(--line);
+border-radius:10px;
+box-shadow:var(--shadow)
+}
+
+.info-menu.show{display:block}
+
+.info-menu button{
+display:block;
+width:100%;
+padding:12px;
+border:0;
+border-radius:7px;
+background:transparent;
+color:var(--navy);
+text-align:left;
+font-size:12px;
+font-weight:700
+}
+
+.info-menu button:hover{
+background:var(--pale);
+color:var(--blue)
+}
+
+.page{display:none}
+.page.active{display:block;animation:appear .3s ease}
+
+@keyframes appear{
+from{opacity:0;transform:translateY(7px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+.hero{
+min-height:550px;
+display:flex;
+align-items:center;
+color:#fff;
+background:
+linear-gradient(90deg,rgba(7,32,62,.75),rgba(12,54,96,.45),rgba(12,54,96,.15)),
+url('https://res.cloudinary.com/l4dc4gtb/image/upload/f_auto,q_auto/1001285385') center/cover;
+}
+
+.hero-content{max-width:680px;padding:85px 0}
+
+.hero-label{
+display:inline-block;
+padding:8px 14px;
+background:#ffffff20;
+border:1px solid #ffffff55;
+border-radius:30px;
+font-size:11px;
+font-weight:700;
+letter-spacing:1px;
+margin-bottom:23px
+}
+
+.hero h1{
+font-family:'Plus Jakarta Sans',sans-serif;
+font-size:clamp(39px,6vw,65px);
+line-height:1.12;
+letter-spacing:-2px;
+margin-bottom:20px
+}
+
+.hero h1 span{color:#8fc8ff}
+
+.hero-description{
+max-width:550px;
+color:#e2edf8;
+font-size:15px;
+line-height:1.9;
+margin-bottom:28px
+}
+
+.hero-actions{display:flex;gap:11px;flex-wrap:wrap}
+
+.hero-stats{
+display:flex;
+gap:35px;
+margin-top:48px;
+padding-top:22px;
+border-top:1px solid #ffffff55
+}
+
+.stat strong{
+display:block;
+font:800 22px 'Plus Jakarta Sans',sans-serif
+}
+
+.stat span{font-size:11px;color:#d4e5f6}
+
+.about-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:55px;
+align-items:center
+}
+
+.about-image{position:relative}
+
+.about-image img{
+width:100%;
+height:350px;
+object-fit:cover;
+border-radius:13px
+}
+
+.image-note{
+position:absolute;
+bottom:-17px;
+right:-12px;
+background:#fff;
+padding:15px 21px;
+border-radius:10px;
+box-shadow:var(--shadow);
+color:var(--navy)
+}
+
+.image-note strong{display:block;font-size:18px}
+.image-note span{font-size:11px;color:var(--muted)}
+
+.about-copy p{margin:0 0 14px}
+
+.about-points{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+margin:22px 0
+}
+
+.about-point{font-size:12px;font-weight:700;color:var(--navy)}
+.about-point span{color:var(--blue);margin-right:7px}
+
+.features-section{background:#f1f6fc}
+
+.feature-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:20px
+}
+
+.feature-card{
+background:#fff;
+border-radius:12px;
+overflow:hidden;
+box-shadow:0 5px 22px #16375b0b
+}
+
+.feature-card img{
+width:100%;
+height:180px;
+object-fit:cover
+}
+
+.feature-body{padding:21px}
+
+.feature-icon{
+width:40px;
+height:40px;
+display:grid;
+place-items:center;
+background:var(--pale);
+border-radius:10px;
+color:var(--blue);
+font-size:19px;
+margin-bottom:12px
+}
+
+.feature-body h3{
+font:700 16px 'Plus Jakarta Sans',sans-serif;
+color:var(--navy);
+margin-bottom:7px
+}
+
+.feature-body p{
+color:var(--muted);
+font-size:12px;
+line-height:1.8
+}
+
+.faq-list{max-width:850px}
+
+.faq{
+border:1px solid var(--line);
+border-radius:9px;
+margin-bottom:10px;
+overflow:hidden
+}
+
+.faq-question{
+width:100%;
+border:0;
+background:#fff;
+padding:17px 20px;
+display:flex;
+justify-content:space-between;
+text-align:left;
+color:var(--navy);
+font-weight:700;
+font-size:13px
+}
+
+.faq-question span{font-size:18px;color:var(--blue)}
+
+.faq-answer{
+display:none;
+padding:0 20px 17px;
+font-size:12px;
+color:var(--muted);
+line-height:1.9
+}
+
+.faq.open .faq-answer{display:block}
+
+.page-banner{
+background:
+linear-gradient(90deg,rgba(8,39,75,.94),rgba(24,83,139,.78)),
+url('https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=1000&q=85') center/cover;
+color:#fff;
+text-align:center;
+padding:65px 20px 72px
+}
+
+.page-banner .eyebrow{color:#9fd0ff}
+
+.page-banner h1{
+font:800 clamp(30px,5vw,43px) 'Plus Jakarta Sans',sans-serif;
+margin-bottom:10px
+}
+
+.page-banner p{
+color:#e0edfa;
+max-width:620px;
+margin:auto;
+font-size:13px;
+line-height:1.8
+}
+
+.asp-section{background:#f6f8fb;padding:38px 0 70px}
+
+.asp-layout{
+display:grid;
+grid-template-columns:195px minmax(0,620px) 225px;
+gap:18px;
+align-items:start
+}
+
+.side-box{
+background:#fff;
+border:1px solid var(--line);
+border-radius:10px;
+padding:16px;
+margin-bottom:14px
+}
+
+.side-box h3{font-size:13px;color:var(--navy);margin-bottom:11px}
+
+.side-link{
+display:block;
+width:100%;
+text-align:left;
+padding:9px;
+border:0;
+border-radius:7px;
+background:transparent;
+color:#64748b;
+font-size:11px;
+margin-bottom:2px
+}
+
+.side-link:hover,.side-link.selected{
+background:var(--pale);
+color:var(--blue);
+font-weight:700
+}
+
+.side-description{font-size:11px;color:var(--muted);line-height:1.9}
+
+.asp-main{
+background:#fff;
+border:1px solid var(--line);
+border-radius:11px;
+overflow:hidden;
+min-width:0
+}
+
+.asp-heading{padding:22px}
+
+.asp-heading h2{
+color:var(--navy);
+font:700 21px 'Plus Jakarta Sans',sans-serif
+}
+
+.asp-heading p{color:var(--muted);font-size:11px;margin-top:5px}
+
+.asp-tabs{
+display:flex;
+border-top:1px solid var(--line);
+border-bottom:1px solid var(--line)
+}
+
+.asp-tabs button{
+flex:1;
+background:#fff;
+border:0;
+border-bottom:3px solid transparent;
+padding:13px;
+color:var(--muted);
+font-size:12px;
+font-weight:700
+}
+
+.asp-tabs button.active{
+color:var(--blue);
+border-bottom-color:var(--blue)
+}
+
+.admin-queue-box{
+display:none;
+background:#f8fbff;
+border-bottom:7px solid #f5f7fa;
+padding:18px
+}
+.admin-queue-box.show{display:block}
+.admin-queue-header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+flex-wrap:wrap;
+margin-bottom:12px
+}
+.admin-queue-header h3{color:var(--navy);font-size:15px}
+.admin-queue-header p{font-size:11px;color:var(--muted)}
+.btn-logout{
+padding:7px 12px;
+border:1px solid var(--line);
+background:#fff;
+color:var(--navy);
+border-radius:7px;
+font-size:11px;
+font-weight:700
+}
+.btn-logout:hover{background:var(--pale);color:var(--blue)}
+.pending-card{
+background:#fff;
+border:1px solid var(--line);
+border-radius:9px;
+padding:12px;
+margin-bottom:10px
+}
+.pending-meta{font-size:11px;color:var(--muted);margin-bottom:6px}
+.pending-text{font-size:12px;color:var(--text);margin-bottom:10px;white-space:pre-wrap;overflow-wrap:anywhere}
+.pending-actions{display:flex;gap:8px}
+.btn-accept{padding:6px 12px;border:0;border-radius:6px;background:#198754;color:#fff;font-size:11px;font-weight:700}
+.btn-decline{padding:6px 12px;border:0;border-radius:6px;background:#dc3545;color:#fff;font-size:11px;font-weight:700}
+
+.composer{
+padding:18px;
+display:flex;
+gap:11px;
+border-bottom:7px solid #f5f7fa
+}
+
+.avatar{
+width:40px;
+height:40px;
+flex-shrink:0;
+display:grid;
+place-items:center;
+border-radius:50%;
+background:#e3f0ff;
+color:#2475c5;
+font-size:18px
+}
+
+.composer-body{min-width:0;flex:1}
+
+.composer textarea{
+width:100%;
+min-height:85px;
+border:0;
+resize:vertical;
+outline:none;
+padding:9px 0;
+font-size:13px;
+line-height:1.7
+}
+
+.identity-fields{
+display:grid;
+grid-template-columns:1fr;
+gap:9px;
+margin:10px 0
+}
+
+.identity-fields.hidden{display:none}
+
+.identity-fields input,.identity-fields select{
+width:100%;
+padding:11px;
+border:1px solid var(--line);
+border-radius:8px;
+outline:none;
+background:#fff;
+font-size:12px
+}
+
+.identity-fields input:focus,.identity-fields select:focus{border-color:var(--blue)}
+
+.composer-bottom{
+display:flex;
+align-items:center;
+justify-content:space-between;
+flex-wrap:wrap;
+gap:9px
+}
+
+.composer-bottom select{
+max-width:180px;
+padding:9px;
+border:1px solid var(--line);
+border-radius:20px;
+background:#fff;
+font-size:11px
+}
+
+.composer-bottom label{
+display:flex;
+align-items:center;
+gap:5px;
+font-size:11px;
+color:#526174
+}
+
+.composer-bottom button{padding:10px 17px}
+
+.post{padding:18px;border-bottom:1px solid var(--line)}
+.post:hover{background:#fcfdff}
+.post-top{display:flex;align-items:center;gap:10px}
+.post-user{flex:1;min-width:0}
+.post-user strong{font-size:12px;color:var(--text)}
+.post-user span{display:block;color:var(--muted);font-size:10px;margin-top:2px}
+
+.post-text{
+white-space:pre-wrap;
+overflow-wrap:anywhere;
+font-size:12px;
+line-height:1.9;
+color:#526174;
+margin:14px 0
+}
+
+.category{
+display:inline-block;
+background:var(--pale);
+color:var(--blue);
+padding:5px 10px;
+border-radius:20px;
+font-size:10px;
+font-weight:700
+}
+
+.post-actions{
+display:flex;
+justify-content:space-between;
+gap:5px;
+flex-wrap:wrap;
+margin-top:13px
+}
+
+.action{
+background:transparent;
+border:0;
+color:#738196;
+font-size:10px;
+padding:7px 5px;
+border-radius:7px
+}
+
+.action:hover{color:var(--blue);background:var(--pale)}
+.action.liked{color:#e04d75}
+
+.btn-hapus-aspirasi{
+background:#fee2e2;
+color:#b91c1c;
+border:0;
+border-radius:7px;
+padding:7px 9px;
+font-size:10px;
+font-weight:700
+}
+.btn-hapus-aspirasi:hover{background:#dc3545;color:#fff}
+
+
+.comment-area{
+display:none;
+margin-top:13px;
+padding-top:12px;
+border-top:1px solid var(--line)
+}
+
+.comment-area.show{display:block}
+
+.comment{
+padding:8px 0;
+font-size:11px;
+border-bottom:1px solid #f0f3f7;
+overflow-wrap:anywhere
+}
+
+.comment-form{display:flex;gap:7px;margin-top:10px}
+
+.comment-form input{
+flex:1;
+min-width:0;
+padding:9px;
+border:1px solid var(--line);
+border-radius:7px;
+font-size:11px
+}
+
+.comment-form button{
+padding:0 12px;
+background:var(--blue);
+border:0;
+border-radius:7px;
+color:#fff;
+font-size:10px
+}
+
+.empty{padding:30px 15px;text-align:center;color:var(--muted);font-size:12px}
+
+.trend-item{padding:10px 0;border-bottom:1px solid var(--line)}
+.trend-item:last-child{border:0}
+.trend-item span{display:block;font-size:9px;color:var(--muted)}
+.trend-item strong{display:block;font-size:11px;color:var(--navy);margin:4px 0}
+
+.news-intro{
+display:grid;
+grid-template-columns:1.1fr .9fr;
+gap:32px;
+align-items:center;
+margin-bottom:42px
+}
+
+.news-intro img{
+width:100%;
+height:245px;
+border-radius:12px;
+object-fit:cover
+}
+
+.news-intro h2{
+font:700 27px/1.4 'Plus Jakarta Sans',sans-serif;
+color:var(--navy);
+margin-bottom:12px
+}
+
+.news-intro p{
+font-size:12px;
+color:var(--muted);
+line-height:1.9;
+margin-bottom:17px
+}
+
+.admin-news-box{
+display:none;
+background:#f3f7fc;
+border:1px solid var(--line);
+border-radius:12px;
+padding:20px;
+margin-bottom:24px
+}
+.admin-news-box.show{display:block}
+.admin-news-header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+flex-wrap:wrap;
+margin-bottom:12px
+}
+.admin-news-header h3{color:var(--navy);font-size:16px}
+.admin-news-header p{font-size:11px;color:var(--muted)}
+.admin-news-form{display:grid;gap:10px}
+.admin-news-form input,
+.admin-news-form select,
+.admin-news-form textarea{
+padding:10px;
+border:1px solid var(--line);
+border-radius:8px;
+background:#fff;
+font-size:12px
+}
+.admin-news-form input[type="file"]{padding:8px}
+.admin-news-form textarea{min-height:80px;resize:vertical}
+
+.preview-gambar-box{
+display:none;
+align-items:center;
+gap:10px;
+background:#fff;
+padding:8px 10px;
+border:1px solid var(--line);
+border-radius:8px
+}
+.preview-gambar-box.show{display:flex}
+.preview-gambar-box img{
+width:72px;
+height:52px;
+object-fit:cover;
+border-radius:6px;
+flex-shrink:0
+}
+.preview-gambar-nama{
+font-size:11px;
+color:#526174;
+flex:1;
+overflow:hidden;
+text-overflow:ellipsis;
+white-space:nowrap
+}
+.btn-batal-gambar{
+border:0;
+background:#fee2e2;
+color:#b91c1c;
+padding:6px 10px;
+border-radius:6px;
+font-size:11px;
+font-weight:700;
+flex-shrink:0
+}
+.btn-batal-gambar:hover{background:#dc3545;color:#fff}
+
+.news-toolbar{display:flex;gap:10px;margin-bottom:22px}
+
+.news-toolbar input,.news-toolbar select{
+padding:12px 14px;
+border:1px solid var(--line);
+border-radius:8px;
+background:#fff;
+font-size:11px
+}
+
+.news-toolbar input{flex:1;min-width:0}
+
+.news-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:18px
+}
+
+.news-card{
+background:#fff;
+border:1px solid var(--line);
+border-radius:10px;
+overflow:hidden;
+transition:.2s
+}
+
+.news-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+
+.news-cover{height:175px;background:var(--pale)}
+.news-cover img{width:100%;height:100%;object-fit:cover}
+.news-body{padding:18px}
+
+.news-body h3{
+font:700 14px/1.5 'Plus Jakarta Sans',sans-serif;
+color:var(--navy);
+margin:10px 0 7px
+}
+
+.news-body p{color:var(--muted);font-size:11px;line-height:1.8;overflow-wrap:anywhere}
+
+.news-meta-label{
+font-size:9px;
+color:var(--muted)
+}
+
+.news-actions{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:8px;
+border-top:1px solid var(--line);
+margin-top:13px;
+padding-top:10px
+}
+
+.btn-hapus-berita{
+border:0;
+background:#fee2e2;
+color:#b91c1c;
+padding:5px 10px;
+border-radius:6px;
+font-size:10px;
+font-weight:700
+}
+.btn-hapus-berita:hover{background:#dc3545;color:#fff}
+
+.modal-backdrop{
+display:none;
+position:fixed;
+inset:0;
+background:rgba(16,47,83,.55);
+z-index:200;
+align-items:center;
+justify-content:center;
+padding:16px
+}
+.modal-backdrop.show{display:flex}
+.modal-card{
+background:#fff;
+max-width:380px;
+width:100%;
+padding:24px;
+border-radius:12px;
+box-shadow:0 12px 35px rgba(0,0,0,.2)
+}
+.modal-top{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:14px
+}
+.modal-top h3{color:var(--navy);font-size:18px}
+.modal-close{border:0;background:transparent;font-size:20px;color:var(--muted)}
+.modal-card label{display:block;font-size:12px;font-weight:700;margin-bottom:6px;color:var(--text)}
+.modal-card input{
+width:100%;
+padding:10px;
+border:1px solid var(--line);
+border-radius:8px;
+margin-bottom:12px;
+font-size:12px
+}
+
+.contact-section{background:#f3f7fc;padding:65px 0}
+
+.contact-form{
+background:#fff;
+padding:25px;
+border-radius:12px;
+box-shadow:var(--shadow);
+max-width:700px;
+margin:auto
+}
+
+.contact-form h3{
+font:700 21px 'Plus Jakarta Sans',sans-serif;
+color:var(--navy);
+margin:7px 0 12px
+}
+
+.contact-form label{
+display:block;
+font-size:10px;
+font-weight:700;
+color:#526174;
+margin:12px 0 6px
+}
+
+.contact-form input,.contact-form textarea{
+width:100%;
+padding:11px;
+border:1px solid var(--line);
+border-radius:8px;
+outline:none;
+font-size:11px
+}
+
+.contact-form textarea{height:105px;resize:vertical}
+.contact-form button{width:100%;margin-top:15px}
+
+footer{background:#102f53;color:#fff;padding:40px 0 18px}
+
+.footer-grid{
+display:grid;
+grid-template-columns:1.5fr 1fr 1fr;
+gap:30px;
+padding-bottom:30px
+}
+
+.footer-brand{
+font:800 17px 'Plus Jakarta Sans',sans-serif;
+margin-bottom:10px
+}
+
+.footer-about p{
+font-size:11px;
+line-height:1.9;
+color:#c4d4e7
+}
+
+.footer-col h3{font-size:12px;margin-bottom:13px}
+
+.footer-col a{
+display:block;
+color:#c4d4e7;
+text-decoration:none;
+font-size:10px;
+margin-bottom:9px;
+cursor:pointer
+}
+
+.footer-col a:hover{color:#fff}
+
+.footer-bottom{
+border-top:1px solid #ffffff25;
+padding-top:16px;
+text-align:center;
+color:#b9cadd;
+font-size:10px
+}
+
+@media(max-width:1050px){
+.asp-layout{grid-template-columns:175px minmax(0,1fr)}
+.right-sidebar{display:none}
+}
+
+@media(max-width:750px){
+.navbar{min-height:72px;flex-direction:row;align-items:center}
+.hero{min-height:530px}
+.hero-content{padding:65px 0}
+.hero-stats{gap:20px}
+.section{padding:58px 0}
+.about-grid,.news-intro{grid-template-columns:1fr;gap:30px}
+.about-image img{height:275px}
+.feature-grid{grid-template-columns:1fr 1fr}
+.asp-layout{display:block;width:100%}
+.left-sidebar{display:none}
+.asp-section{padding:0 0 35px}
+.asp-main{border-radius:0;border-left:0;border-right:0}
+.news-grid{grid-template-columns:1fr 1fr}
+.contact-section{padding:55px 0}
+.footer-grid{grid-template-columns:1fr 1fr}
+}
+
+@media(max-width:480px){
+.container{width:90%}
+.hero h1{font-size:39px;letter-spacing:-1px}
+.hero-description{font-size:13px}
+.hero-stats{gap:13px}
+.stat strong{font-size:18px}
+.stat span{font-size:9px}
+.feature-grid,.news-grid{grid-template-columns:1fr}
+.about-points{grid-template-columns:1fr}
+.image-note{right:5px}
+.composer{padding:13px 10px}
+.post{padding:15px 12px}
+.composer-bottom select{max-width:none;width:100%}
+.composer-bottom button{margin-left:auto}
+.asp-heading{padding:18px 14px}
+.asp-tabs button{padding:12px 5px}
+.news-toolbar{flex-direction:column}
+.contact-form{padding:20px}
+.footer-grid{gap:22px}
+}
+
+/* ===== REDDIT-STYLE TIMELINE & COLLAPSIBLE COMPOSER ===== */
+.asp-compose-bar{
+padding:14px 18px;
+border-bottom:7px solid #f5f7fa;
+background:#fff;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:12px;
+flex-wrap:wrap
+}
+.asp-compose-bar p{
+font-size:12px;
+color:var(--muted);
+margin:0
+}
+.btn-open-composer{
+display:inline-flex;
+align-items:center;
+gap:8px;
+padding:10px 18px;
+border:0;
+border-radius:999px;
+background:var(--blue);
+color:#fff;
+font-size:12px;
+font-weight:700;
+transition:.2s;
+white-space:nowrap
+}
+.btn-open-composer:hover{
+background:var(--navy);
+transform:translateY(-1px)
+}
+.composer-panel{
+display:none;
+border-bottom:7px solid #f5f7fa;
+background:#f8fbff
+}
+.composer-panel.show{
+display:block;
+animation:appear .25s ease
+}
+.composer-panel .composer{
+border-bottom:0;
+background:transparent
+}
+.composer-panel-header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:14px 18px 0
+}
+.composer-panel-header h3{
+font:700 14px 'Plus Jakarta Sans',sans-serif;
+color:var(--navy)
+}
+.btn-close-composer{
+border:0;
+background:transparent;
+color:var(--muted);
+font-size:18px;
+line-height:1;
+padding:4px 6px;
+border-radius:6px
+}
+.btn-close-composer:hover{
+background:#e5ebf2;
+color:var(--navy)
+}
+
+/* Reddit-style post layout */
+.post.reddit-post{
+display:flex;
+gap:14px;
+align-items:flex-start
+}
+.vote-column{
+display:flex;
+flex-direction:column;
+align-items:center;
+gap:2px;
+width:44px;
+flex-shrink:0;
+padding:6px 2px;
+background:#f5f8fc;
+border:1px solid var(--line);
+border-radius:10px
+}
+.vote-btn{
+width:34px;
+height:30px;
+display:grid;
+place-items:center;
+border:0;
+background:transparent;
+color:#738196;
+font-size:16px;
+border-radius:7px;
+transition:.15s
+}
+.vote-btn:hover{
+background:var(--pale)
+}
+.vote-btn.upvote:hover,
+.vote-btn.upvote.active{
+color:#ff4500;
+background:#fff1ec
+}
+.vote-btn.downvote:hover,
+.vote-btn.downvote.active{
+color:#7193ff;
+background:#eef2ff
+}
+.vote-score{
+font:800 12px 'Plus Jakarta Sans',sans-serif;
+color:var(--navy);
+min-width:24px;
+text-align:center
+}
+.vote-score.up{color:#ff4500}
+.vote-score.down{color:#7193ff}
+.post-content{
+flex:1;
+min-width:0
+}
+.post-footer-reddit{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:8px;
+flex-wrap:wrap;
+margin-top:10px
+}
+
+
+.ui-icon{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+width:1.1em;
+height:1.1em;
+vertical-align:-0.18em;
+flex-shrink:0
+}
+.ui-icon svg{
+width:100%;
+height:100%;
+stroke:currentColor;
+fill:none;
+stroke-width:2;
+stroke-linecap:round;
+stroke-linejoin:round
+}
+.feature-icon svg{
+width:20px;
+height:20px;
+stroke:currentColor;
+fill:none;
+stroke-width:2;
+stroke-linecap:round;
+stroke-linejoin:round
+}
+.avatar svg{
+width:20px;
+height:20px;
+stroke:currentColor;
+fill:none;
+stroke-width:1.8;
+stroke-linecap:round;
+stroke-linejoin:round
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="container navbar">
+
+<div class="nav-left">
+<button class="menu-toggle" id="menuToggle"
+aria-label="Buka navigasi"
+aria-expanded="false"
+onclick="toggleMenu()">☰</button>
+
+<nav class="nav-menu" id="navMenu" aria-label="Navigasi utama">
+<button class="active" data-page="beranda">Beranda</button>
+<button data-page="aspirasi">Timeline Aspirasi</button>
+<button data-page="berita">Papan Berita</button>
+</nav>
+</div>
+
+<div class="info-wrapper">
+<button class="info-btn" id="infoToggle"
+aria-expanded="false"
+onclick="toggleInfo()">Info ↓</button>
+
+<div class="info-menu" id="infoMenu">
+<button onclick="bukaAdmin();tutupInfo()">Login Admin ↗</button>
+<button onclick="bukaKredit();tutupInfo()">Kredit Website</button>
+</div>
+</div>
+
+</div>
+</header>
+
+<main class="page active" id="beranda">
+
+<section class="hero">
+<div class="container">
+<div class="hero-content">
+
+<span class="hero-label">
+MAJELIS PERWAKILAN KELAS · SMA NEGERI 1 MANDIRANCAN
+</span>
+
+<h1>
+Your Voice.<br>
+Your Ideas.<br>
+<span>Our Future.</span>
+</h1>
+
+<p class="hero-description">
+Ruang bagi seluruh siswa untuk menyampaikan aspirasi,
+berbagi gagasan, dan ikut membangun lingkungan sekolah
+yang lebih baik.
+</p>
+
+<div class="hero-actions">
+<button class="btn" onclick="pindah('aspirasi')">
+Sampaikan Aspirasi ↗
+</button>
+
+<button class="btn btn-outline" onclick="pindah('berita')">
+Lihat Papan Berita
+</button>
+</div>
+
+<div class="hero-stats">
+<div class="stat">
+<strong>01</strong>
+<span>Sampaikan Suara</span>
+</div>
+
+<div class="stat">
+<strong>02</strong>
+<span>Bangun Diskusi</span>
+</div>
+
+<div class="stat">
+<strong>03</strong>
+<span>Ciptakan Perubahan</span>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<section class="section" id="tentang">
+<div class="container about-grid">
+
+<div class="about-image">
+<img src="https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=1000&q=85" alt="Kegiatan siswa di sekolah">
+
+<div class="image-note">
+<strong>Speak Up!</strong>
+<span>Setiap suara berarti.</span>
+</div>
+</div>
+
+<div class="about-copy">
+
+<div class="eyebrow">TENTANG PLATFORM</div>
+
+<h2>Ruang Aspirasi Siswa SMA Negeri 1 Mandirancan</h2>
+
+<p>
+Platform ini menjadi wadah komunikasi antara siswa dan MPK
+untuk menyampaikan pendapat, kritik, serta saran secara
+lebih mudah dan terarah.
+</p>
+
+<p>
+Melalui forum aspirasi dan papan berita, siswa dapat ikut
+berdiskusi sekaligus mengikuti informasi serta kegiatan sekolah.
+</p>
+
+<div class="about-points">
+<div class="about-point"><span>✓</span> Pilihan anonim</div>
+<div class="about-point"><span>✓</span> Kategori aspirasi</div>
+<div class="about-point"><span>✓</span> Diskusi dan dukungan</div>
+<div class="about-point"><span>✓</span> Informasi sekolah</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<section class="section features-section">
+<div class="container">
+
+<div class="section-heading">
+<div class="eyebrow">FITUR UTAMA</div>
+<h2>Semua dalam Satu Ruang</h2>
+<p>Tiga fasilitas utama untuk mendukung komunikasi dan partisipasi siswa.</p>
+</div>
+
+<div class="feature-grid">
+
+<article class="feature-card">
+<img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=800&q=80" alt="Diskusi siswa">
+<div class="feature-body">
+<div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+<h3>Forum Aspirasi</h3>
+<p>Sampaikan ide, kritik, dan saran melalui timeline yang dapat dibaca siswa lainnya.</p>
+</div>
+</article>
+
+<article class="feature-card">
+<img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=800&q=80" alt="Interaksi siswa">
+<div class="feature-body">
+<div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+<h3>Diskusi Siswa</h3>
+<p>Berikan dukungan dan komentar untuk membangun diskusi yang positif.</p>
+</div>
+</article>
+
+<article class="feature-card">
+<img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80" alt="Informasi sekolah">
+<div class="feature-body">
+<div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg></div>
+<h3>Papan Berita</h3>
+<p>Temukan pengumuman, agenda, kegiatan, dan informasi sekolah.</p>
+</div>
+</article>
+
+</div>
+</div>
+</section>
+
+<section class="section" style="background:#f7f9fc">
+<div class="container">
+
+<div class="section-heading">
+<div class="eyebrow">BANTUAN</div>
+<h2>Pertanyaan Umum</h2>
+<p>Informasi singkat sebelum menggunakan forum.</p>
+</div>
+
+<div class="faq-list">
+
+<div class="faq">
+<button class="faq-question">
+Apakah aspirasi bisa dikirim secara anonim?
+<span>＋</span>
+</button>
+<div class="faq-answer">
+Bisa. Pilih opsi Kirim anonim agar nama, username, dan kelas tidak ditampilkan pada postingan.
+</div>
+</div>
+
+<div class="faq">
+<button class="faq-question">
+Siapa yang bisa menyampaikan aspirasi?
+<span>＋</span>
+</button>
+<div class="faq-answer">
+Seluruh siswa SMA Negeri 1 Mandirancan dapat menggunakan forum ini dengan tetap menjaga etika dan tanggung jawab.
+</div>
+</div>
+
+<div class="faq">
+<button class="faq-question">
+Apakah aspirasi langsung ditindaklanjuti?
+<span>＋</span>
+</button>
+<div class="faq-answer">
+Aspirasi dapat menjadi bahan pertimbangan pihak terkait. Tindak lanjut bergantung pada proses peninjauan.
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+</main>
+
+<main class="page" id="aspirasi">
+
+<section class="page-banner">
+<div class="eyebrow">PENYAMPAIAN ASPIRASI</div>
+<h1>Timeline Aspirasi</h1>
+<p>Sampaikan gagasan, bagikan pendapat, dan ikut membangun lingkungan sekolah yang lebih baik.</p>
+</section>
+
+<section class="asp-section">
+<div class="container asp-layout">
+
+<aside class="left-sidebar">
+<div class="side-box">
+<h3>Kategori Aspirasi</h3>
+
+<button class="side-link selected" onclick="aturKategori('')">• Semua Aspirasi</button>
+<button class="side-link" onclick="aturKategori('Fasilitas Sekolah')">• Fasilitas Sekolah</button>
+<button class="side-link" onclick="aturKategori('Kebersihan')">• Kebersihan</button>
+<button class="side-link" onclick="aturKategori('Pembelajaran')">• Pembelajaran</button>
+<button class="side-link" onclick="aturKategori('Ekstrakurikuler')">• Ekstrakurikuler</button>
+<button class="side-link" onclick="aturKategori('Organisasi Siswa')">• Organisasi Siswa</button>
+<button class="side-link" onclick="aturKategori('Kegiatan Sekolah')">• Kegiatan Sekolah</button>
+<button class="side-link" onclick="aturKategori('Lainnya')">• Lainnya</button>
+</div>
+
+<div class="side-box">
+<h3>Pedoman Forum</h3>
+<p class="side-description">
+• Gunakan bahasa yang sopan.<br>
+• Hindari ujaran kebencian.<br>
+• Berikan kritik membangun.<br>
+• Hargai pendapat orang lain.<br>
+• Jangan menyebarkan data pribadi.
+</p>
+</div>
+</aside>
+
+<section class="asp-main">
+
+<div class="asp-heading" style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;">
+<div>
+<h2>Suara Siswa</h2>
+<p>Bagikan aspirasi dan ikuti diskusi bersama.</p>
+</div>
+<button type="button" class="btn-open-composer" id="btnToggleComposer" onclick="toggleComposerPanel()">＋ Tulis Aspirasi</button>
+</div>
+
+<div class="asp-tabs">
+<button class="active" id="tabTerbaru" onclick="ubahTab('terbaru')">Terbaru</button>
+<button id="tabPopuler" onclick="ubahTab('populer')">Terpopuler</button>
+</div>
+
+<div class="admin-queue-box" id="adminQueueBox">
+  <div class="admin-queue-header">
+    <div>
+      <h3>Antrean Konfirmasi Aspirasi</h3>
+      <p>Login aktif: <strong id="adminActiveLabel"></strong></p>
+    </div>
+    <button type="button" class="btn-logout" onclick="logoutAdmin()">Logout</button>
+  </div>
+  <div id="pendingList"></div>
+</div>
+
+
+
+<div class="composer-panel" id="composerPanel">
+  <div class="composer-panel-header">
+    <h3>Kirim Aspirasi Baru</h3>
+    <button type="button" class="btn-close-composer" onclick="toggleComposerPanel(false)" aria-label="Tutup panel">✕</button>
+  </div>
+  <div class="composer">
+<div class="avatar"><svg viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+
+<div class="composer-body">
+
+<form id="formPost">
+
+<textarea id="isiPost" maxlength="1000" placeholder="Apa yang ingin kamu sampaikan untuk sekolah?" required></textarea>
+
+<div class="identity-fields" id="identityFields">
+
+<input id="namaPost" type="text" maxlength="100" placeholder="Nama lengkap">
+
+<input id="usernamePost" type="text" maxlength="30" placeholder="Username (contoh: @raffy)">
+
+<select id="kelasPost">
+<option value="">Pilih kelas</option>
+
+<optgroup label="Kelas X">
+<option>X.1</option><option>X.2</option><option>X.3</option><option>X.4</option><option>X.5</option><option>X.6</option><option>X.7</option><option>X.8</option><option>X.9</option><option>X.10</option><option>X.11</option><option>X.12</option>
+</optgroup>
+
+<optgroup label="Kelas XI">
+<option>XI.1</option><option>XI.2</option><option>XI.3</option><option>XI.4</option><option>XI.5</option><option>XI.6</option><option>XI.7</option><option>XI.8</option><option>XI.9</option><option>XI.10</option><option>XI.11</option><option>XI.12</option>
+</optgroup>
+
+<optgroup label="Kelas XII">
+<option>XII.1</option><option>XII.2</option><option>XII.3</option><option>XII.4</option><option>XII.5</option><option>XII.6</option><option>XII.7</option><option>XII.8</option><option>XII.9</option><option>XII.10</option><option>XII.11</option><option>XII.12</option>
+</optgroup>
+
+</select>
+</div>
+
+<div class="composer-bottom">
+
+<select id="kategoriPost" required>
+<option value="">Pilih kategori</option>
+<option>Fasilitas Sekolah</option>
+<option>Kebersihan</option>
+<option>Pembelajaran</option>
+<option>Ekstrakurikuler</option>
+<option>Organisasi Siswa</option>
+<option>Kegiatan Sekolah</option>
+<option>Lainnya</option>
+</select>
+
+<label>
+<input type="checkbox" id="anonim">
+Kirim anonim
+</label>
+
+<button type="submit" class="btn">Kirim Aspirasi</button>
+
+</div>
+</form>
+</div>
+</div>
+</div>
+
+<div id="feed"></div>
+
+</section>
+
+<aside class="right-sidebar">
+
+<div class="side-box">
+<h3>Aspirasi Populer</h3>
+<div id="trending"></div>
+</div>
+
+<div class="side-box">
+<h3>Tentang Forum</h3>
+<p class="side-description">
+Forum ini menjadi wadah bagi siswa untuk menyampaikan pendapat, berdiskusi, dan membangun perubahan positif.
+</p>
+</div>
+
+<div class="side-box">
+<h3>Catatan Penting</h3>
+<p class="side-description">
+Kritik yang membangun adalah langkah awal menuju perubahan yang lebih baik.
+</p>
+</div>
+
+</aside>
+
+</div>
+</section>
+</main>
+
+<main class="page" id="berita">
+
+<section class="page-banner">
+<div class="eyebrow">INFORMASI SEKOLAH</div>
+<h1>Papan Berita</h1>
+<p>Ikuti informasi, pengumuman, kegiatan, dan perkembangan di lingkungan sekolah.</p>
+</section>
+
+<section class="section">
+<div class="container">
+
+<div class="admin-news-box" id="adminNewsBox">
+  <div class="admin-news-header">
+    <div>
+      <h3>Tambah Berita Baru (Admin)</h3>
+      <p>Login aktif: <strong id="adminNewsLabel"></strong></p>
+    </div>
+    <button type="button" class="btn-logout" onclick="logoutAdmin()">Logout</button>
+  </div>
+  <form class="admin-news-form" id="formTambahBerita">
+    <input id="judulBerita" type="text" placeholder="Judul berita atau kegiatan" required>
+
+    <select id="kategoriBeritaBaru" required>
+      <option value="">Pilih kategori berita</option>
+      <option>Event</option>
+      <option>Pengumuman</option>
+      <option>Prestasi</option>
+      <option>Informasi</option>
+    </select>
+
+    <label for="fileGambarBerita" style="font-size:11px;font-weight:700;color:#526174;margin-top:2px;">
+      Pilih gambar dari galeri (opsional)
+    </label>
+    <input id="fileGambarBerita" type="file" accept="image/*">
+
+    <input id="gambarBerita" type="url" placeholder="Atau tempel URL gambar (opsional)">
+
+    <div class="preview-gambar-box" id="previewGambarBox">
+      <img id="previewGambarBerita" src="" alt="Preview gambar">
+      <span class="preview-gambar-nama" id="namaFileGambar"></span>
+      <button type="button" class="btn-batal-gambar" id="batalGambarBtn">Batal</button>
+    </div>
+
+    <textarea id="isiBerita" placeholder="Ringkasan berita..." required></textarea>
+    <button type="submit" class="btn">Publikasikan Berita</button>
+  </form>
+</div>
+
+<div class="section-heading" id="daftarBerita">
+<div class="eyebrow">PUBLIKASI</div>
+<h2>Berita & Kegiatan</h2>
+<p>Gunakan pencarian atau kategori untuk menemukan informasi.</p>
+</div>
+
+<div class="news-toolbar">
+<input id="cariBerita" placeholder="Cari berita atau kegiatan...">
+
+<select id="filterBerita">
+<option value="">Semua kategori</option>
+<option>Event</option>
+<option>Pengumuman</option>
+<option>Prestasi</option>
+<option>Informasi</option>
+</select>
+</div>
+
+<div class="news-grid" id="newsGrid">
+
+<article class="news-card" data-default-id="default-1" data-kategori="Event">
+<div class="news-cover">
+<img src="https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=800&q=80" alt="Festival sekolah">
+</div>
+<div class="news-body">
+<span class="category">Event</span>
+<h3>Festival Seni dan Kreativitas Siswa</h3>
+<p>Ajang bagi siswa untuk menunjukkan bakat, kreativitas, dan potensi dalam bidang seni.</p>
+<div class="news-actions">
+<span class="news-meta-label">Informasi event sekolah</span>
+</div>
+</div>
+</article>
+
+<article class="news-card" data-default-id="default-2" data-kategori="Pengumuman">
+<div class="news-cover">
+<img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80" alt="Lingkungan sekolah">
+</div>
+<div class="news-body">
+<span class="category">Pengumuman</span>
+<h3>Informasi Kegiatan Sekolah</h3>
+<p>Informasi mengenai agenda dan kegiatan yang akan dilaksanakan di lingkungan sekolah.</p>
+<div class="news-actions">
+<span class="news-meta-label">Informasi pengumuman</span>
+</div>
+</div>
+</article>
+
+<article class="news-card" data-default-id="default-3" data-kategori="Prestasi">
+<div class="news-cover">
+<img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=800&q=80" alt="Prestasi siswa">
+</div>
+<div class="news-body">
+<span class="category">Prestasi</span>
+<h3>Apresiasi Prestasi Siswa</h3>
+<p>Apresiasi bagi siswa yang berhasil meraih pencapaian dan prestasi membanggakan.</p>
+<div class="news-actions">
+<span class="news-meta-label">Informasi prestasi</span>
+</div>
+</div>
+</article>
+
+<article class="news-card" data-default-id="default-4" data-kategori="Event">
+<div class="news-cover">
+<img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=800&q=80" alt="Kebersamaan siswa">
+</div>
+<div class="news-body">
+<span class="category">Event</span>
+<h3>Class Meeting</h3>
+<p>Kegiatan antarkelas untuk mempererat kebersamaan, kreativitas, dan sportivitas siswa.</p>
+<div class="news-actions">
+<span class="news-meta-label">Informasi event sekolah</span>
+</div>
+</div>
+</article>
+
+<article class="news-card" data-default-id="default-5" data-kategori="Informasi">
+<div class="news-cover">
+<img src="https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=800&q=80" alt="Organisasi siswa">
+</div>
+<div class="news-body">
+<span class="category">Informasi</span>
+<h3>Informasi Organisasi Siswa</h3>
+<p>Informasi seputar program kerja, aktivitas, dan kegiatan organisasi siswa.</p>
+<div class="news-actions">
+<span class="news-meta-label">Informasi organisasi</span>
+</div>
+</div>
+</article>
+
+<article class="news-card" data-default-id="default-6" data-kategori="Pengumuman">
+<div class="news-cover">
+<img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=800&q=80" alt="Kegiatan akademik">
+</div>
+<div class="news-body">
+<span class="category">Pengumuman</span>
+<h3>Agenda Akademik</h3>
+<p>Informasi mengenai agenda akademik, pembelajaran, dan aktivitas pendidikan sekolah.</p>
+<div class="news-actions">
+<span class="news-meta-label">Informasi akademik</span>
+</div>
+</div>
+</article>
+
+</div>
+
+<div class="empty" id="newsEmpty" style="display:none">
+Berita tidak ditemukan.
+</div>
+
+</div>
+</section>
+</main>
+
+<div class="modal-backdrop" id="adminModal">
+  <div class="modal-card">
+    <div class="modal-top">
+      <h3>Login Admin MPK</h3>
+      <button type="button" class="modal-close" onclick="tutupModalAdmin()">✕</button>
+    </div>
+    <form id="formLoginAdmin">
+      <label for="adminEmail">Email Admin</label>
+      <input id="adminEmail" type="email" placeholder="Masukkan email admin" autocomplete="off" required>
+
+      <label for="adminPassword">Password Admin</label>
+      <input id="adminPassword" type="password" placeholder="Masukkan password admin" autocomplete="current-password" required>
+
+      <button type="submit" class="btn" style="width:100%;">Masuk sebagai Admin</button>
+    </form>
+  </div>
+</div>
+
+
+
+<footer>
+<div class="container">
+
+<div class="footer-grid">
+
+<div class="footer-about">
+<div class="footer-brand">MPK SMA NEGERI 1 MANDIRANCAN</div>
+<p>
+Ruang aspirasi dan informasi sebagai wadah bagi siswa untuk menyampaikan suara, ide, dan gagasan demi lingkungan sekolah yang lebih baik.
+</p>
+</div>
+
+<div class="footer-col">
+<h3>Navigasi</h3>
+<a onclick="pindah('beranda')">Beranda</a>
+<a onclick="pindah('aspirasi')">Timeline Aspirasi</a>
+<a onclick="pindah('berita')">Papan Berita</a>
+</div>
+
+<div class="footer-col">
+<h3>Nilai Kami</h3>
+<a>Transparansi</a>
+<a>Kolaborasi</a>
+<a>Kreativitas</a>
+<a>Perubahan Positif</a>
+</div>
+
+</div>
+
+<div class="footer-bottom">
+© 2026 MPK SMA Negeri 1 Mandirancan. All Rights Reserved.
+</div>
+
+</div>
+</footer>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
+import {
+  getAuth,
+  signInWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {
+  getFirestore,
+  collection,
+  addDoc,
+  deleteDoc,
+  updateDoc,
+  doc,
+  onSnapshot,
+  query,
+  orderBy
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCdJcMHb_8AWRjZB1VSqS8UOVlyFRhXBTA",
+  authDomain: "website-eb6fb.firebaseapp.com",
+  projectId: "website-eb6fb",
+  storageBucket: "website-eb6fb.firebasestorage.app",
+  messagingSenderId: "221326668004",
+  appId: "1:221326668004:web:273d5db032ddaa79597cf1",
+  measurementId: "G-QJ88WPYJ7C"
+};
+
+const app = initializeApp(firebaseConfig);
+try { getAnalytics(app); } catch {}
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const ADMIN_EMAIL = "mpkmanesa@gmail.com";
+let isAdminLoggedIn = false;
+let posts = [];
+let pendingPosts = [];
+let beritaTerakhir = [];
+let tabAktif = "terbaru";
+let filterKategori = "";
+let unsubscribePending = null;
+const likedIds = new Set(JSON.parse(localStorage.getItem("mpkLikedIds") || "[]"));
+const userVotes = JSON.parse(localStorage.getItem("mpkUserVotes") || "{}");
+
+function toggleComposerPanel(forceState){
+const panel=document.getElementById("composerPanel");
+const btn=document.getElementById("btnToggleComposer");
+if(!panel)return;
+const shouldShow=typeof forceState==="boolean"?forceState:!panel.classList.contains("show");
+panel.classList.toggle("show",shouldShow);
+if(btn){
+btn.textContent=shouldShow?"✕ Tutup Form":"＋ Tulis Aspirasi";
+}
+if(shouldShow){
+setTimeout(()=>{
+const ta=document.getElementById("isiPost");
+if(ta)ta.focus();
+},100);
+}
+}
+window.toggleComposerPanel = toggleComposerPanel;
+const hiddenDefaultNews = new Set(JSON.parse(localStorage.getItem("mpkHiddenDefaultNews") || "[]"));
+
+function pindah(id){
+document.querySelectorAll(".page").forEach(p=>{
+p.classList.remove("active");
+});
+
+document.getElementById(id).classList.add("active");
+
+document.querySelectorAll(".nav-menu button[data-page]").forEach(b=>{
+b.classList.toggle("active",b.dataset.page===id);
+});
+
+tutupMenu();
+window.scrollTo({top:0,behavior:"smooth"});
+}
+window.pindah = pindah;
+
+document.querySelectorAll(".nav-menu button[data-page]").forEach(btn=>{
+btn.addEventListener("click",()=>pindah(btn.dataset.page));
+});
+
+function toggleMenu(){
+const menu=document.getElementById("navMenu");
+const toggle=document.getElementById("menuToggle");
+const terbuka=menu.classList.toggle("show");
+toggle.setAttribute("aria-expanded",terbuka);
+}
+window.toggleMenu = toggleMenu;
+
+function tutupMenu(){
+document.getElementById("navMenu").classList.remove("show");
+document.getElementById("menuToggle").setAttribute("aria-expanded","false");
+}
+
+function toggleInfo(){
+const menu=document.getElementById("infoMenu");
+const toggle=document.getElementById("infoToggle");
+const terbuka=menu.classList.toggle("show");
+toggle.setAttribute("aria-expanded",terbuka);
+}
+window.toggleInfo = toggleInfo;
+
+function tutupInfo(){
+document.getElementById("infoMenu").classList.remove("show");
+document.getElementById("infoToggle").setAttribute("aria-expanded","false");
+}
+window.tutupInfo = tutupInfo;
+
+document.addEventListener("click",function(e){
+if(!e.target.closest(".nav-left")){
+tutupMenu();
+}
+if(!e.target.closest(".info-wrapper")){
+tutupInfo();
+}
+});
+
+function bukaKredit(){
+alert(
+"INFORMASI KREDIT WEBSITE\n\n"+
+"Website Ruang Aspirasi MPK SMA Negeri 1 Mandirancan\n\n"+
+"Majelis Perwakilan Kelas (MPK)\n"+
+"SMA Negeri 1 Mandirancan\n\n"+
+"© 2026"
+);
+}
+window.bukaKredit = bukaKredit;
+
+function bukaAdmin(){
+document.getElementById("formLoginAdmin").reset();
+document.getElementById("adminModal").classList.add("show");
+}
+window.bukaAdmin = bukaAdmin;
+
+function tutupModalAdmin(){
+document.getElementById("adminModal").classList.remove("show");
+}
+window.tutupModalAdmin = tutupModalAdmin;
+
+async function logoutAdmin(){
+await signOut(auth);
+alert("Kamu telah logout dari akun admin.");
+}
+window.logoutAdmin = logoutAdmin;
+
+function perbaruiTampilanAdmin(){
+document.getElementById("adminQueueBox").classList.toggle("show",isAdminLoggedIn);
+document.getElementById("adminNewsBox").classList.toggle("show",isAdminLoggedIn);
+const qLabel=document.getElementById("adminActiveLabel");
+const nLabel=document.getElementById("adminNewsLabel");
+if(qLabel)qLabel.textContent=isAdminLoggedIn?ADMIN_EMAIL:"";
+if(nLabel)nLabel.textContent=isAdminLoggedIn?ADMIN_EMAIL:"";
+renderPending();
+renderFeed();
+renderBeritaDefaultDanDinamis();
+}
+
+document.getElementById("formLoginAdmin").addEventListener("submit",async function(e){
+e.preventDefault();
+const email=document.getElementById("adminEmail").value.trim().toLowerCase();
+const pass=document.getElementById("adminPassword").value;
+
+if(email!==ADMIN_EMAIL.toLowerCase()){
+alert("Email admin tidak sesuai!");
+return;
+}
+
+try{
+await signInWithEmailAndPassword(auth,email,pass);
+tutupModalAdmin();
+this.reset();
+alert("Login admin berhasil!");
+}catch{
+alert("Gagal login! Periksa email dan password admin.");
+}
+});
+
+onAuthStateChanged(auth,(user)=>{
+isAdminLoggedIn=Boolean(user&&user.email&&user.email.toLowerCase()===ADMIN_EMAIL);
+perbaruiTampilanAdmin();
+
+if(unsubscribePending){
+unsubscribePending();
+unsubscribePending=null;
+}
+
+if(isAdminLoggedIn){
+const qPending=query(collection(db,"pending_aspirasi"),orderBy("tanggal","desc"));
+unsubscribePending=onSnapshot(qPending,(snap)=>{
+pendingPosts=snap.docs.map(d=>({id:d.id,...d.data()}));
+renderPending();
+});
+}else{
+pendingPosts=[];
+renderPending();
+}
+});
+
+document.querySelectorAll(".faq-question").forEach(btn=>
+btn.addEventListener("click",()=>{
+const faq=btn.parentElement;
+faq.classList.toggle("open");
+btn.querySelector("span").textContent=faq.classList.contains("open")?"−":"＋";
+})
+);
+
+const anonim=document.getElementById("anonim");
+const identityFields=document.getElementById("identityFields");
+const namaInput=document.getElementById("namaPost");
+const usernameInput=document.getElementById("usernamePost");
+const kelasInput=document.getElementById("kelasPost");
+
+function aturIdentitas(){
+identityFields.classList.toggle("hidden",anonim.checked);
+namaInput.required=!anonim.checked;
+usernameInput.required=!anonim.checked;
+kelasInput.required=!anonim.checked;
+}
+
+anonim.addEventListener("change",aturIdentitas);
+aturIdentitas();
+
+document.getElementById("formPost").addEventListener("submit",async function(e){
+e.preventDefault();
+
+const isi=document.getElementById("isiPost").value.trim();
+const kategori=document.getElementById("kategoriPost").value;
+const isAnonim=anonim.checked;
+
+const nama=isAnonim?"Siswa Anonim":namaInput.value.trim();
+const username=isAnonim?"anonim":usernameInput.value.trim().replace(/^@/,"");
+const kelas=isAnonim?"":kelasInput.value;
+
+if(!isi||!kategori){
+alert("Lengkapi aspirasi dan kategori!");
+return;
+}
+
+if(!isAnonim&&(!nama||!username||!kelas)){
+alert("Lengkapi nama lengkap, username, dan kelas!");
+return;
+}
+
+if(!isAnonim&&!/^[a-zA-Z0-9_.]+$/.test(username)){
+alert("Username hanya boleh menggunakan huruf, angka, titik, dan underscore!");
+return;
+}
+
+try{
+await addDoc(collection(db,"pending_aspirasi"),{
+nama,
+username,
+kelas,
+anonim:isAnonim,
+isi,
+kategori,
+tanggal:Date.now(),
+likes:0,
+komentar:[]
+});
+
+this.reset();
+aturIdentitas();
+toggleComposerPanel(false);
+alert("Aspirasi terkirim dan menunggu konfirmasi admin sebelum tampil di timeline.");
+}catch{
+alert("Gagal mengirim aspirasi. Periksa koneksi atau Firestore Rules.");
+}
+});
+
+function renderPending(){
+const box=document.getElementById("pendingList");
+if(!box||!isAdminLoggedIn)return;
+
+box.innerHTML="";
+if(!pendingPosts.length){
+box.innerHTML='<div class="empty">Tidak ada aspirasi yang menunggu konfirmasi.</div>';
+return;
+}
+
+pendingPosts.forEach(item=>{
+const card=document.createElement("div");
+card.className="pending-card";
+
+const meta=document.createElement("div");
+meta.className="pending-meta";
+meta.textContent=item.anonim
+?`Siswa Anonim (@anonim) · ${item.kategori}`
+:`${item.nama} (@${item.username}) · Kelas ${item.kelas} · ${item.kategori}`;
+
+const text=document.createElement("p");
+text.className="pending-text";
+text.textContent=item.isi;
+
+const btns=document.createElement("div");
+btns.className="pending-actions";
+
+const acceptBtn=document.createElement("button");
+acceptBtn.type="button";
+acceptBtn.className="btn-accept";
+acceptBtn.textContent="✓ Accept";
+acceptBtn.addEventListener("click",()=>acceptAspirasi(item.id));
+
+const declineBtn=document.createElement("button");
+declineBtn.type="button";
+declineBtn.className="btn-decline";
+declineBtn.textContent="✕ Decline";
+declineBtn.addEventListener("click",()=>declineAspirasi(item.id));
+
+btns.append(acceptBtn,declineBtn);
+card.append(meta,text,btns);
+box.append(card);
+});
+}
+
+async function acceptAspirasi(id){
+const idx=pendingPosts.findIndex(p=>p.id===id);
+if(idx===-1)return;
+
+const item=pendingPosts[idx];
+const {id:_oldId,...dataBersih}=item;
+
+try{
+await addDoc(collection(db,"aspirasi"),{
+...dataBersih,
+tanggal:Date.now()
+});
+await deleteDoc(doc(db,"pending_aspirasi",id));
+}catch{
+alert("Gagal menyetujui aspirasi.");
+}
+}
+
+async function declineAspirasi(id){
+try{
+await deleteDoc(doc(db,"pending_aspirasi",id));
+}catch{
+alert("Gagal menolak aspirasi.");
+}
+}
+
+function waktu(timestamp){
+const selisih=Math.max(0,Date.now()-(timestamp||Date.now()));
+const menit=Math.floor(selisih/60000);
+const jam=Math.floor(menit/60);
+const hari=Math.floor(jam/24);
+
+if(menit<1)return"Baru saja";
+if(menit<60)return menit+" menit lalu";
+if(jam<24)return jam+" jam lalu";
+if(hari<7)return hari+" hari lalu";
+
+return new Date(timestamp).toLocaleDateString("id-ID");
+}
+
+function ubahTab(tab){
+tabAktif=tab;
+document.getElementById("tabTerbaru").classList.toggle("active",tab==="terbaru");
+document.getElementById("tabPopuler").classList.toggle("active",tab==="populer");
+renderFeed();
+}
+window.ubahTab = ubahTab;
+
+function aturKategori(kategori){
+filterKategori=kategori;
+document.querySelectorAll(".side-link").forEach(btn=>{
+const selected=kategori?
+btn.textContent.includes(kategori):
+btn.textContent.includes("Semua Aspirasi");
+btn.classList.toggle("selected",selected);
+});
+renderFeed();
+}
+window.aturKategori = aturKategori;
+
+async function hapusAspirasiFirestore(postId){
+if(!isAdminLoggedIn){
+alert("Hanya admin yang bisa menghapus aspirasi!");
+return;
+}
+if(!confirm("Yakin ingin menghapus aspirasi ini secara permanen? Komentar dan jumlah dukungannya juga akan ikut terhapus."))return;
+
+try{
+await deleteDoc(doc(db,"aspirasi",postId));
+alert("Aspirasi berhasil dihapus.");
+}catch(error){
+console.error("Gagal menghapus aspirasi:",error);
+alert("Gagal menghapus aspirasi. Periksa koneksi dan Firestore Rules.");
+}
+}
+
+function hitungSkorVote(p){
+return (typeof p.likes==="number"?p.likes:0);
+}
+
+function renderFeed(){
+const feed=document.getElementById("feed");
+feed.innerHTML="";
+
+let hasil=[...posts];
+if(filterKategori){
+hasil=hasil.filter(p=>p.kategori===filterKategori);
+}
+
+if(tabAktif==="populer"){
+hasil.sort((a,b)=>hitungSkorVote(b)-hitungSkorVote(a));
+}else{
+hasil.sort((a,b)=>(b.tanggal||0)-(a.tanggal||0));
+}
+
+if(!hasil.length){
+feed.innerHTML='<div class="empty">Belum ada aspirasi dalam kategori ini.</div>';
+renderTrending();
+return;
+}
+
+hasil.forEach(p=>{
+const currentVote=userVotes[p.id]||0; // 1 = upvote, -1 = downvote, 0 = none
+const score=hitungSkorVote(p);
+
+const post=document.createElement("article");
+post.className="post reddit-post";
+
+// Left vote column (Reddit style)
+const voteCol=document.createElement("div");
+voteCol.className="vote-column";
+
+const upBtn=document.createElement("button");
+upBtn.type="button";
+upBtn.className="vote-btn upvote"+(currentVote===1?" active":"");
+upBtn.title="Upvote";
+upBtn.setAttribute("aria-label","Upvote");
+upBtn.textContent="▲";
+
+const scoreEl=document.createElement("span");
+scoreEl.className="vote-score"+(currentVote===1?" up":currentVote===-1?" down":"");
+scoreEl.textContent=score;
+
+const downBtn=document.createElement("button");
+downBtn.type="button";
+downBtn.className="vote-btn downvote"+(currentVote===-1?" active":"");
+downBtn.title="Downvote";
+downBtn.setAttribute("aria-label","Downvote");
+downBtn.textContent="▼";
+
+voteCol.append(upBtn,scoreEl,downBtn);
+
+// Right content column
+const content=document.createElement("div");
+content.className="post-content";
+
+const top=document.createElement("div");
+top.className="post-top";
+
+const avatar=document.createElement("div");
+avatar.className="avatar";
+avatar.innerHTML=`<svg viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`;
+
+const user=document.createElement("div");
+user.className="post-user";
+
+const strong=document.createElement("strong");
+strong.textContent=p.anonim?"Siswa Anonim":(p.nama||"Siswa");
+
+const small=document.createElement("span");
+small.textContent=p.anonim?
+"@anonim · "+waktu(p.tanggal):
+"@"+(p.username||"siswa")+" · Kelas "+(p.kelas||"-")+" · "+waktu(p.tanggal);
+
+user.append(strong,small);
+top.append(avatar,user);
+content.append(top);
+
+const isi=document.createElement("p");
+isi.className="post-text";
+isi.textContent=p.isi;
+content.append(isi);
+
+const footer=document.createElement("div");
+footer.className="post-footer-reddit";
+
+const category=document.createElement("span");
+category.className="category";
+category.textContent=p.kategori;
+footer.append(category);
+
+if(isAdminLoggedIn){
+const deleteBtn=document.createElement("button");
+deleteBtn.type="button";
+deleteBtn.className="btn-hapus-aspirasi";
+deleteBtn.textContent="Hapus";
+deleteBtn.addEventListener("click",()=>hapusAspirasiFirestore(p.id));
+footer.append(deleteBtn);
+}
+
+content.append(footer);
+post.append(content,voteCol);
+
+async function kirimVote(targetVote){
+const prevVote=userVotes[p.id]||0;
+const nextVote=prevVote===targetVote?0:targetVote;
+const delta=nextVote-prevVote;
+const nextScore=hitungSkorVote(p)+delta;
+
+if(nextVote===0)delete userVotes[p.id];
+else userVotes[p.id]=nextVote;
+localStorage.setItem("mpkUserVotes",JSON.stringify(userVotes));
+
+try{
+await updateDoc(doc(db,"aspirasi",p.id),{likes:nextScore});
+}catch{
+alert("Gagal menyimpan vote. Periksa koneksi.");
+}
+}
+
+upBtn.addEventListener("click",()=>kirimVote(1));
+downBtn.addEventListener("click",()=>kirimVote(-1));
+
+feed.append(post);
+});
+
+renderTrending();
+}
+
+const qPosts=query(collection(db,"aspirasi"),orderBy("tanggal","desc"));
+onSnapshot(qPosts,(snap)=>{
+posts=snap.docs.map(d=>({id:d.id,...d.data()}));
+renderFeed();
+});
+
+function renderTrending(){
+const box=document.getElementById("trending");
+box.innerHTML="";
+
+[...posts]
+.sort((a,b)=>(b.likes||0)-(a.likes||0))
+.slice(0,3)
+.forEach((p,index)=>{
+const item=document.createElement("div");
+item.className="trend-item";
+
+const label=document.createElement("span");
+label.textContent="POPULER #"+(index+1);
+
+const title=document.createElement("strong");
+title.textContent=(p.isi||"").slice(0,55)+((p.isi||"").length>55?"...":"");
+
+const count=document.createElement("span");
+count.textContent="▲ "+(p.likes||0)+" vote";
+
+item.append(label,title,count);
+box.append(item);
+});
+
+if(!posts.length){
+box.textContent="Belum ada aspirasi populer.";
+}
+}
+
+let gambarGaleriDataUrl="";
+const fileGambarInput=document.getElementById("fileGambarBerita");
+const urlGambarInput=document.getElementById("gambarBerita");
+const previewBox=document.getElementById("previewGambarBox");
+const previewImg=document.getElementById("previewGambarBerita");
+const namaFileLabel=document.getElementById("namaFileGambar");
+const batalGambarBtn=document.getElementById("batalGambarBtn");
+
+function labelMetaKategori(kategori){
+const petaLabel={
+Event:"Informasi event sekolah",
+Pengumuman:"Informasi pengumuman",
+Prestasi:"Informasi prestasi",
+Informasi:"Informasi organisasi"
+};
+return petaLabel[kategori]||"Informasi sekolah";
+}
+
+function resetPilihanGambar(){
+gambarGaleriDataUrl="";
+fileGambarInput.value="";
+previewImg.src="";
+namaFileLabel.textContent="";
+previewBox.classList.remove("show");
+}
+
+function kompresGambarKeDataUrl(file,maxWidth=800,quality=0.72){
+return new Promise((resolve,reject)=>{
+const reader=new FileReader();
+reader.onload=ev=>{
+const img=new Image();
+img.onload=()=>{
+const scale=Math.min(1,maxWidth/img.width);
+const canvas=document.createElement("canvas");
+canvas.width=Math.round(img.width*scale);
+canvas.height=Math.round(img.height*scale);
+const ctx=canvas.getContext("2d");
+ctx.drawImage(img,0,0,canvas.width,canvas.height);
+resolve(canvas.toDataURL("image/jpeg",quality));
+};
+img.onerror=reject;
+img.src=ev.target.result;
+};
+reader.onerror=reject;
+reader.readAsDataURL(file);
+});
+}
+
+fileGambarInput.addEventListener("change",async function(){
+const file=this.files&&this.files[0];
+if(!file){
+resetPilihanGambar();
+return;
+}
+
+try{
+gambarGaleriDataUrl=await kompresGambarKeDataUrl(file);
+urlGambarInput.value="";
+previewImg.src=gambarGaleriDataUrl;
+namaFileLabel.textContent=file.name;
+previewBox.classList.add("show");
+}catch{
+alert("Gagal memproses gambar dari galeri. Coba pilih foto lain.");
+resetPilihanGambar();
+}
+});
+
+urlGambarInput.addEventListener("input",function(){
+if(this.value.trim()){
+gambarGaleriDataUrl="";
+fileGambarInput.value="";
+previewBox.classList.remove("show");
+}
+});
+
+batalGambarBtn.addEventListener("click",resetPilihanGambar);
+
+function hapusBeritaDefault(defaultId){
+if(!isAdminLoggedIn){
+alert("Hanya admin yang bisa menghapus berita!");
+return;
+}
+if(!confirm("Yakin ingin menghapus berita bawaan ini?"))return;
+hiddenDefaultNews.add(defaultId);
+localStorage.setItem("mpkHiddenDefaultNews",JSON.stringify([...hiddenDefaultNews]));
+renderBeritaDefaultDanDinamis();
+}
+
+async function hapusBeritaFirestore(docId){
+if(!isAdminLoggedIn){
+alert("Hanya admin yang bisa menghapus berita!");
+return;
+}
+if(!confirm("Yakin ingin menghapus berita ini secara permanen?"))return;
+
+try{
+await deleteDoc(doc(db,"berita",docId));
+alert("Berita berhasil dihapus.");
+}catch{
+alert("Gagal menghapus berita. Periksa koneksi atau Firestore Rules.");
+}
+}
+
+function buatFooterBeritaDinamis(docId,b){
+const footer=document.createElement("div");
+footer.className="news-actions";
+
+const meta=document.createElement("span");
+meta.className="news-meta-label";
+meta.textContent=labelMetaKategori(b.kategori);
+
+footer.append(meta);
+
+if(isAdminLoggedIn){
+const delBtn=document.createElement("button");
+delBtn.type="button";
+delBtn.className="btn-hapus-berita";
+delBtn.textContent="Hapus";
+delBtn.addEventListener("click",()=>hapusBeritaFirestore(docId));
+footer.append(delBtn);
+}
+
+return footer;
+}
+
+function buatKartuBeritaDinamis(docId,b){
+const article=document.createElement("article");
+article.className="news-card";
+article.dataset.kategori=b.kategori;
+article.dataset.dynamic="true";
+
+if(b.gambar){
+const cover=document.createElement("div");
+cover.className="news-cover";
+const img=document.createElement("img");
+img.src=b.gambar;
+img.alt=b.judul;
+cover.append(img);
+article.append(cover);
+}
+
+const body=document.createElement("div");
+body.className="news-body";
+
+const cat=document.createElement("span");
+cat.className="category";
+cat.textContent=b.kategori;
+
+const h3=document.createElement("h3");
+h3.textContent=b.judul;
+
+const p=document.createElement("p");
+p.textContent=b.isi;
+
+body.append(cat,h3,p,buatFooterBeritaDinamis(docId,b));
+article.append(body);
+return article;
+}
+
+function sinkronTombolHapusBeritaDefault(){
+document.querySelectorAll(".news-card[data-default-id]").forEach(card=>{
+const defId=card.dataset.defaultId;
+card.style.display=hiddenDefaultNews.has(defId)?"none":"block";
+
+const actions=card.querySelector(".news-actions");
+if(!actions)return;
+const existingBtn=actions.querySelector(".btn-hapus-berita");
+if(existingBtn)existingBtn.remove();
+
+if(isAdminLoggedIn){
+const delBtn=document.createElement("button");
+delBtn.type="button";
+delBtn.className="btn-hapus-berita";
+delBtn.textContent="Hapus";
+delBtn.addEventListener("click",()=>hapusBeritaDefault(defId));
+actions.append(delBtn);
+}
+});
+}
+
+function renderBeritaDefaultDanDinamis(){
+sinkronTombolHapusBeritaDefault();
+document.querySelectorAll(".news-card[data-dynamic='true']").forEach(el=>el.remove());
+const grid=document.getElementById("newsGrid");
+beritaTerakhir.forEach(item=>{
+grid.prepend(buatKartuBeritaDinamis(item.id,item.data));
+});
+filterBerita();
+}
+
+document.getElementById("formTambahBerita").addEventListener("submit",async function(e){
+e.preventDefault();
+if(!isAdminLoggedIn){
+alert("Hanya admin yang bisa menambahkan berita!");
+return;
+}
+
+const gambarFinal=gambarGaleriDataUrl||urlGambarInput.value.trim();
+
+try{
+await addDoc(collection(db,"berita"),{
+judul:document.getElementById("judulBerita").value.trim(),
+kategori:document.getElementById("kategoriBeritaBaru").value,
+gambar:gambarFinal,
+isi:document.getElementById("isiBerita").value.trim(),
+tanggal:Date.now()
+});
+
+this.reset();
+resetPilihanGambar();
+alert("Berita berhasil ditambahkan ke Papan Berita!");
+}catch{
+alert("Gagal menambahkan berita. Jika foto terlalu besar, coba pilih foto lain.");
+}
+});
+
+const qBerita=query(collection(db,"berita"),orderBy("tanggal","desc"));
+onSnapshot(qBerita,(snap)=>{
+beritaTerakhir=snap.docs.map(d=>({id:d.id,data:d.data()}));
+renderBeritaDefaultDanDinamis();
+});
+
+function filterBerita(){
+const kata=document.getElementById("cariBerita").value.toLowerCase();
+const kategori=document.getElementById("filterBerita").value;
+let jumlah=0;
+
+document.querySelectorAll(".news-card").forEach(card=>{
+if(card.dataset.defaultId&&hiddenDefaultNews.has(card.dataset.defaultId)){
+card.style.display="none";
+return;
+}
+const tampil=
+card.innerText.toLowerCase().includes(kata)&&
+(!kategori||card.dataset.kategori===kategori);
+
+card.style.display=tampil?"block":"none";
+if(tampil)jumlah++;
+});
+
+document.getElementById("newsEmpty").style.display=
+jumlah===0?"block":"none";
+}
+
+document.getElementById("cariBerita").addEventListener("input",filterBerita);
+document.getElementById("filterBerita").addEventListener("change",filterBerita);
+
+
+
+perbaruiTampilanAdmin();
+renderFeed();
+filterBerita();
+</script>
+
+</body>
+</html>
